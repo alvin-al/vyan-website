@@ -49,9 +49,11 @@ const PopularDestinations = () => {
         <Image
           src={backgroundImage}
           alt='uluwatu'
-          width={1000}
-          height={600}
+          fill
           className='h-lvh w-full object-cover sm:h-96 lg:h-auto'
+          priority
+          sizes="100vw"
+          quality={80}
         />
       </div>
 

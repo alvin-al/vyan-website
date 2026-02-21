@@ -82,6 +82,8 @@ export const ServiceItem = ({
               className="w-full h-full object-cover"
               width={400}
               height={500}
+              sizes="(max-width: 1024px) 40vw, 400px"
+              quality={80}
             />
           </motion.div>
 
@@ -96,6 +98,8 @@ export const ServiceItem = ({
               className="w-full h-full object-cover"
               width={600}
               height={700}
+              sizes="(max-width: 1024px) 65vw, 600px"
+              quality={80}
             />
           </motion.div>
 
@@ -110,6 +114,8 @@ export const ServiceItem = ({
               className="w-full h-full object-cover"
               width={400}
               height={500}
+              sizes="(max-width: 1024px) 38vw, 400px"
+              quality={80}
             />
           </motion.div>
         </div>
@@ -154,6 +160,8 @@ export const ServiceItem = ({
               className="w-full h-full object-cover"
               width={400}
               height={500}
+              sizes="(max-width: 1024px) 40vw, 400px"
+              quality={80}
             />
           </motion.div>
 
@@ -168,6 +176,8 @@ export const ServiceItem = ({
               className="w-full h-full object-cover"
               width={600}
               height={700}
+              sizes="(max-width: 1024px) 65vw, 600px"
+              quality={80}
             />
           </motion.div>
 
@@ -182,6 +192,8 @@ export const ServiceItem = ({
               className="w-full h-full object-cover"
               width={400}
               height={500}
+              sizes="(max-width: 1024px) 38vw, 400px"
+              quality={80}
             />
           </motion.div>
         </div>
@@ -219,13 +231,15 @@ export const ServiceItem = ({
           className="absolute top-0 left-0 w-[40%] h-[45%] overflow-hidden rounded-sm z-10"
           style={{ y: ySmall }}
         >
-          <Image
-            src={data.images.find(img => img.position === 'small-left')?.src || ''}
-            alt={data.images.find(img => img.position === 'small-left')?.alt || ''}
-            className="w-full h-full object-cover"
-            width={400}
-            height={500}
-          />
+            <Image
+              src={data.images.find(img => img.position === 'small-left')?.src || ''}
+              alt={data.images.find(img => img.position === 'small-left')?.alt || ''}
+              className="w-full h-full object-cover"
+              width={400}
+              height={500}
+              sizes="(max-width: 1024px) 40vw, 400px"
+              quality={80}
+            />
         </motion.div>
 
         {/* Large Image */}

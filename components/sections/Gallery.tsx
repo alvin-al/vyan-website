@@ -57,9 +57,10 @@ const Gallery = () => {
             <Image
               src={`https:${data.fields.file.url}`}
               alt='gallery'
-              width={400}
-              height={400}
-              className='object-cover w-full h-full rounded-lg'
+              fill
+              className="object-cover w-full h-full rounded-lg"
+              sizes="(max-width: 768px) 100vw, 50vw"
+              quality={80}
             />
           </div>
         ))}

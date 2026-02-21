@@ -23,6 +23,8 @@ const TestimonialCard = ({
               className='object-cover h-full'
               width={100}
               height={100}
+              sizes="64px"
+              quality={75}
             />
           </div>
           <div>

@@ -1,6 +1,5 @@
 'use client'
 
-import { Tenor_Sans } from 'next/font/google'
 import { useState, useEffect, useRef } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -11,8 +10,6 @@ import Lenis from 'lenis'
 import { Instagram, Facebook, Twitter } from 'lucide-react'
 import Footer from '@/components/sections/Footer'
 import { preloadAssets, DESTINATION_ASSETS } from '@/lib/assets'
-
-const tenorSans = Tenor_Sans({ subsets: ['latin'], weight: ['400'] })
 
 // Hero data constant - array for carousel
 const destinationHeroData = [
@@ -49,7 +46,6 @@ const galleryImages = [
 // Hero Section Component
 const HeroSection = () => {
   const [currentSlide, setCurrentSlide] = useState(0)
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [touchStart, setTouchStart] = useState<number | null>(null)
   const [touchEnd, setTouchEnd] = useState<number | null>(null)
 
@@ -119,11 +115,11 @@ const HeroSection = () => {
         <div className="flex items-center justify-between w-full max-w-6xl px-8">
           {/* Left Arrow */}
           <motion.button
-            className="hidden lg:flex w-20 h-20 border border-white/40 rounded-full items-center justify-center cursor-pointer hover:bg-white/10 hover:border-white transition-all flex-shrink-0"
+            className="hidden lg:flex w-20 h-20 border border-white/40 rounded-full items-center justify-center cursor-pointer hover:bg-white/10 hover:border-white transition-colors flex-shrink-0"
             onClick={() => setCurrentSlide(prev => (prev - 1 + 3) % 3)}
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.8 }}
+            transition={{ duration: 0.8, delay: 0.8, ease: "easeOut" }}
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.95 }}
           >
@@ -163,6 +159,7 @@ const HeroSection = () => {
                     className="w-full h-full object-cover shadow-[0_20px_50px_rgba(0,0,0,0.5)] rounded-lg" 
                     width={400} 
                     height={600}
+                    priority
                   />
                 </motion.div>
               </AnimatePresence>
@@ -192,11 +189,11 @@ const HeroSection = () => {
 
           {/* Right Arrow */}
           <motion.button
-            className="hidden lg:flex w-20 h-20 border border-white/40 rounded-full items-center justify-center cursor-pointer hover:bg-white/10 hover:border-white transition-all flex-shrink-0"
+            className="hidden lg:flex w-20 h-20 border border-white/40 rounded-full items-center justify-center cursor-pointer hover:bg-white/10 hover:border-white transition-colors flex-shrink-0"
             onClick={() => setCurrentSlide(prev => (prev + 1) % 3)}
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.8 }}
+            transition={{ duration: 0.8, delay: 0.8, ease: "easeOut" }}
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.95 }}
           >
@@ -280,7 +277,7 @@ const GalleryItem = ({ image, className, index }: { image: { src: string, alt: s
         transition={{ delay: 0.2 + (index * 0.1), duration: 0.8 }}
       >
         <div className="overflow-hidden">
-          <span className={`block text-white text-lg lg:text-xl font-medium tracking-wide ${tenorSans.className} transform transition-transform duration-500 group-hover:-translate-y-1 drop-shadow-md`}>
+          <span className="block text-white text-lg lg:text-xl font-medium tracking-wide font-tenor-sans transform transition-transform duration-500 group-hover:-translate-y-1 drop-shadow-md">
             {image.alt}
           </span>
         </div>
@@ -346,11 +343,11 @@ const GallerySection = () => {
               viewport={{ once: true }}
               transition={{ duration: 1, ease: CINEMATIC_EASE, delay: 0.4 }}
             >
-              <Link href="/inquiry" className="group inline-flex items-center gap-2 bg-transparent border-none cursor-pointer p-0"><span className={`text-lg text-[#30373C] ${tenorSans.className} border-b border-[#30373C] pb-0.5`}>
+              <Link href="/inquiry" className="group inline-flex items-center gap-2 bg-transparent border-none cursor-pointer p-0"><span className="text-lg text-[#30373C] font-tenor-sans border-b border-[#30373C] pb-0.5">
                 Plan Your Trip
               </span></Link>
               <span 
-                className={`text-lg text-[#30373C] ${tenorSans.className} pb-0.5 transition-transform duration-300 group-hover:translate-x-1`}
+                className="text-lg text-[#30373C] font-tenor-sans pb-0.5 transition-transform duration-300 group-hover:translate-x-1"
               >
                 →
               </span>
@@ -484,7 +481,7 @@ Your dream trip? Let’s make it real.
           transition={{ duration: 0.8, ease: CINEMATIC_EASE, delay: 0.8 }}
         >
           <Link href="/inquiry" className="group relative inline-flex items-center justify-center px-12 py-5 bg-[#2c3135] text-white rounded-full overflow-hidden transition-all duration-300 hover:scale-105 active:scale-95 shadow-xl">
-            <span className={`relative z-10 text-lg font-medium tracking-wide ${tenorSans.className}`}>Personalize Your Path</span>
+            <span className="relative z-10 text-lg font-medium tracking-wide font-tenor-sans">Personalize Your Path</span>
             <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
           </Link>
         </motion.div>
@@ -521,11 +518,7 @@ export default function DestinationPage() {
   }, [])
 
   return (
-    <div className="font-['Montserrat'] text-white bg-[#1a1a1a] scroll-smooth">
-      <style jsx global>{`
-        @import url('https://fonts.googleapis.com/css2?family=Tenor+Sans:wght@400&family=Montserrat:wght@300;400;500&display=swap');
-      `}</style>
-
+    <div className="font-montserrat text-white bg-[#1a1a1a] scroll-smooth">
       <HeroSection />
       <GallerySection />
       <TransportSection />

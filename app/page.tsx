@@ -1,5 +1,4 @@
 'use client'
-import { Montserrat } from 'next/font/google'
 import Header from '@/components/sections/Header'
 import Footer from '@/components/sections/Footer'
 import dynamic from 'next/dynamic'
@@ -10,13 +9,24 @@ import Lenis from 'lenis'
 import { useLoading } from '@/lib/loading-context'
 import HeroHome from '@/components/sections/HeroHome'
 import { preloadAssets, HOMEPAGE_ASSETS } from '@/lib/assets'
+import { SectionSkeleton, MapSkeleton, FAQSkeleton, CTASkeleton } from '@/components/skeletons'
 
-const GuideSection = dynamic(() => import('@/components/sections/GuideSection'))
-const MapSection = dynamic(() => import('@/components/sections/MapSection'))
-const FAQSection = dynamic(() => import('@/components/sections/FAQSection'))
-const CTASection = dynamic(() => import('@/components/sections/CTASection'))
-
-const montserrat = Montserrat({ subsets: ['latin'], weight: ['300', '400', '500', '600'] })
+const GuideSection = dynamic(() => import('@/components/sections/GuideSection'), {
+  loading: () => <SectionSkeleton className="bg-[#F8F5F0]" />,
+  ssr: false,
+})
+const MapSection = dynamic(() => import('@/components/sections/MapSection'), {
+  loading: () => <MapSkeleton />,
+  ssr: false,
+})
+const FAQSection = dynamic(() => import('@/components/sections/FAQSection'), {
+  loading: () => <FAQSkeleton />,
+  ssr: false,
+})
+const CTASection = dynamic(() => import('@/components/sections/CTASection'), {
+  loading: () => <CTASkeleton />,
+  ssr: false,
+})
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger)
@@ -61,7 +71,7 @@ export default function AlternativePage() {
 
   // Main page content
   return (
-    <div className={`${montserrat.className} bg-[#F8F5F0] text-white leading-relaxed overflow-x-hidden bg-grain`}>
+    <div className="font-montserrat bg-[#F8F5F0] text-white leading-relaxed overflow-x-hidden bg-grain">
       {/* Header */}
       <Header variant="transparent" />
 

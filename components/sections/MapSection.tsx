@@ -1,15 +1,11 @@
 'use client'
 import { useRef, useEffect, useState } from 'react'
-import { Tenor_Sans, Montserrat } from 'next/font/google'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Image from 'next/image'
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useLoading } from '@/lib/loading-context'
-
-const tenorSans = Tenor_Sans({ subsets: ['latin'], weight: ['400'] })
-const montserrat = Montserrat({ subsets: ['latin'], weight: ['300', '400', '500', '600'] })
 
 const MAP_HOTSPOTS = [
   { id: 1, x: '50%', y: '22.4%', title: 'Banyumala Waterfall', description: 'A stunning twin waterfall featuring crystal-clear natural pools perfect for a refreshing swim in the jungle.', image: '/banyumala.webp' },
@@ -136,6 +132,31 @@ export default function MapSection() {
     }
   }, [isModalOpen])
 
+  // Option B: Preload all hotspot images when section is visible
+  useEffect(() => {
+    if (isLoading) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          // Preload all hotspot images in background
+          MAP_HOTSPOTS.forEach((point) => {
+            const img = window.document.createElement('img')
+            img.src = point.image
+          })
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.1 }
+    )
+
+    if (mapSectionRef.current) {
+      observer.observe(mapSectionRef.current)
+    }
+
+    return () => observer.disconnect()
+  }, [isLoading])
+
   // Tours Section Text Entrance Animation
   useEffect(() => {
     if (isLoading) return
@@ -229,7 +250,7 @@ export default function MapSection() {
       <section ref={mapSectionRef} className="py-20 md:py-28 mb-20">
         <div className="mx-auto px-6 lg:px-[60px] relative">
           <div className="mb-12 flex flex-col md:flex-row md:justify-between md:items-start gap-4 md:gap-0">
-            <h2 className={`tours-title text-4xl md:text-[64px] leading-tight max-w-[400px] text-[#30373C] ${tenorSans.className} opacity-0`}>
+            <h2 className="tours-title text-4xl md:text-[64px] leading-tight max-w-[400px] text-[#30373C] font-tenor-sans opacity-0">
               Explore Our Tour
             </h2>
 
@@ -275,6 +296,7 @@ export default function MapSection() {
               width={800} 
               height={800} 
               sizes="(max-width: 768px) 100vw, 800px"
+              quality={80}
               className="w-full h-full object-cover map-image"
             />
             
@@ -289,7 +311,12 @@ export default function MapSection() {
                   setSelectedLocation(point)
                   setIsModalOpen(true)
                 }}
-                onMouseEnter={() => setIsHoveringMarker(true)}
+                onMouseEnter={() => {
+                  setIsHoveringMarker(true)
+                  // Option A: Preload modal image on hover
+                  const img = window.document.createElement('img')
+                  img.src = point.image
+                }}
                 onMouseLeave={(e) => {
                   setIsHoveringMarker(false);
                   
@@ -357,10 +384,12 @@ export default function MapSection() {
                         alt={point.title} 
                         fill 
                         className="object-cover"
+                        sizes="250px"
+                        quality={75}
                       />
                     </div>
                   )}
-                  <div className={`font-bold mb-1 px-1 text-[#30373C] ${tenorSans.className}`}>{point.title}</div>
+                  <div className="font-bold mb-1 px-1 text-[#30373C] font-tenor-sans">{point.title}</div>
                   <div className="font-normal text-[10px] opacity-80 px-1 leading-relaxed">
                     {point.description}
                   </div>
@@ -375,10 +404,10 @@ export default function MapSection() {
             {/* Link anchored left/bottom */}
             <div className="md:w-1/4">
               <Link href="/destination" className="group inline-flex items-center gap-2">
-                <span className={`text-lg text-[#30373C] ${tenorSans.className} border-b border-[#30373C] pb-0.5`}>
+                <span className="text-lg text-[#30373C] font-tenor-sans border-b border-[#30373C] pb-0.5">
                   Discover All Spots
                 </span>
-                <span className={`text-lg text-[#30373C] ${tenorSans.className} pb-0.5 transition-transform duration-300 group-hover:translate-x-1`}>
+                <span className="text-lg text-[#30373C] font-tenor-sans pb-0.5 transition-transform duration-300 group-hover:translate-x-1">
                   →
                 </span>
               </Link>
@@ -450,7 +479,7 @@ Because the best moments usually happen when you’re not following a script.
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: 0.3 }}
                 >
-                  <h2 className={`text-4xl md:text-[64px] leading-tight text-white ${tenorSans.className}`}>
+                  <h2 className="text-4xl md:text-[64px] leading-tight text-white font-tenor-sans">
                     {selectedLocation.title}
                   </h2>
                 </motion.div>
@@ -462,7 +491,7 @@ Because the best moments usually happen when you’re not following a script.
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: 0.5 }}
                 >
-                  <p className={`text-white/90 text-base leading-relaxed ${montserrat.className} text-sm md:text-base`}>
+                  <p className="text-white/90 text-base leading-relaxed font-montserrat text-sm md:text-base">
                     {selectedLocation.description}
                   </p>
                 </motion.div>

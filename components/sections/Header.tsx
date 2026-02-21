@@ -1,19 +1,7 @@
-import { Quicksand, Tenor_Sans } from "next/font/google";
 import Link from "next/link";
 import React, { useState, useEffect } from "react";
 import { Instagram, Facebook, Twitter } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-
-const quicksand = Quicksand({
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const tenorSans = Tenor_Sans({
-  subsets: ["latin"],
-  weight: ["400"],
-  display: "swap",
-});
 
 const menu = [
   { title: "Home", link: "/" },
@@ -63,7 +51,7 @@ const Header = ({ variant = 'default', padding = true }: HeaderProps) => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
       >
-        <Link href='/' className={`flex items-center text-xl md:text-2xl font-normal tracking-wide ${textColor} ${tenorSans.className} leading-none`}>
+        <Link href='/' className={`flex items-center text-xl md:text-2xl font-normal tracking-wide ${textColor} font-tenor-sans leading-none`}>
           Vyan Abimanyu
         </Link>
         
@@ -116,7 +104,7 @@ const Header = ({ variant = 'default', padding = true }: HeaderProps) => {
 
 
               <motion.h3 
-                className={`absolute top-28 text-3xl mb-8 text-[#6B6560] ${tenorSans.className}`}
+                className="absolute top-28 text-3xl mb-8 text-[#6B6560] font-tenor-sans"
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.2 }}
@@ -130,7 +118,7 @@ const Header = ({ variant = 'default', padding = true }: HeaderProps) => {
                     key={index}
                     href={item.link}
                     onClick={() => setIsMenuOpen(false)}
-                    className={`${tenorSans.className} text-4xl md:text-5xl text-[#2D2623] hover:opacity-70 transition-all duration-300`}
+                    className="font-tenor-sans text-4xl md:text-5xl text-[#2D2623] hover:opacity-70 transition-all duration-300"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ 

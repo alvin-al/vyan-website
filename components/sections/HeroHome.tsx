@@ -1,13 +1,30 @@
 'use client'
-import { useRef, useEffect } from 'react'
-import { Tenor_Sans } from 'next/font/google'
+import { useRef, useEffect, useState } from 'react'
 import gsap from 'gsap'
 import Image from 'next/image'
 
-const tenorSans = Tenor_Sans({ subsets: ['latin'], weight: ['400'] })
-
 export default function HeroHome() {
   const containerRef = useRef<HTMLElement>(null)
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const [videoLoaded, setVideoLoaded] = useState(false)
+  
+  useEffect(() => {
+    const video = videoRef.current
+    if (video) {
+      video.play().catch(() => {
+        // Autoplay prevented
+      })
+      
+      const handleCanPlay = () => {
+        setVideoLoaded(true)
+      }
+      video.addEventListener('canplay', handleCanPlay)
+      
+      return () => {
+        video.removeEventListener('canplay', handleCanPlay)
+      }
+    }
+  }, [])
   
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -53,7 +70,7 @@ export default function HeroHome() {
   return (
     <section ref={containerRef} className="relative h-[100dvh] min-h-[600px] flex items-center justify-center text-center z-0 mb-20 bg-black">
         <div className=" mx-auto px-6 lg:px-[60px] z-10 text-white">
-          <h1 className={`text-4xl md:text-6xl leading-tight mb-6 mx-auto ${tenorSans.className}`}>
+          <h1 className="text-4xl md:text-6xl leading-tight mb-6 mx-auto font-tenor-sans">
             <span className="hero-heading-line-1 block">
               Experience the Soul of Bali,
             </span>
@@ -62,7 +79,7 @@ export default function HeroHome() {
             </span>
           </h1>
           <p className="hero-paragraph max-w-4xl mx-auto mb-10 text-sm md:text-base text-white/90">
-          Hi, I’m Vyan. A local guide who shows you hidden temples,<br className="hidden md:block" />  quiet beaches, and real Balinese life. Not just the postcard spots.
+          Hi, I'm Vyan. A local guide who shows you hidden temples,<br className="hidden md:block" />  quiet beaches, and real Balinese life. Not just the postcard spots.
           </p>
           <a
             href="https://wa.me/6281234567890?text=Hi%20Vyan,%20I'd%20like%20to%20inquire%20about%20a%20tour."
@@ -71,7 +88,7 @@ export default function HeroHome() {
             className="hero-button group relative inline-flex items-center justify-center px-8 md:px-12 py-4 md:py-5 border border-white rounded-full overflow-hidden"
           >
             <span
-              className={`relative z-10 text-base md:text-lg font-medium tracking-wide text-white group-hover:text-[#2D2623] transition-colors duration-300 ${tenorSans.className}`}
+              className="relative z-10 text-base md:text-lg font-medium tracking-wide text-white group-hover:text-[#2D2623] transition-colors duration-300 font-tenor-sans"
             >
               Chat With Vyan
             </span>
@@ -93,16 +110,28 @@ export default function HeroHome() {
         </div>
 
           <div className="hero-video absolute inset-0 z-[-1] will-change-transform">
-            {/* Desktop Video */}
+            {/* Poster image shows immediately */}
+            <div className="hidden md:block absolute inset-0">
+              <Image
+                src="/nusa-penida.webp"
+                alt="Nusa Penida"
+                fill
+                className="object-cover"
+                priority
+                sizes="100vw"
+                quality={80}
+              />
+            </div>
+            
+            {/* Desktop Video - loads on top of poster */}
             <video 
+                ref={videoRef}
                 src="/assets/nusa.webm" 
-                className="hidden md:block w-full h-full object-cover will-change-transform" 
-                autoPlay 
+                className={`hidden md:block w-full h-full object-cover will-change-transform relative z-[1] transition-opacity duration-500 ${videoLoaded ? 'opacity-100' : 'opacity-0'}`}
                 loop 
                 muted 
                 playsInline 
-                poster="/nusa-penida.webp"
-                preload="metadata" 
+                preload="auto"
             />
             {/* Mobile Image Fallback - using Image component for optimization */}
             <div className="md:hidden w-full h-full relative">
@@ -113,10 +142,11 @@ export default function HeroHome() {
                     className="object-cover"
                     priority
                     sizes="100vw"
+                    quality={80}
                  />
             </div>
             
-            <div className="absolute inset-0 bg-black/40 will-change-transform" />
+            <div className="absolute inset-0 bg-black/40 will-change-transform z-[2]" />
         </div>
       </section>
   )

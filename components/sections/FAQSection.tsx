@@ -1,12 +1,8 @@
 'use client'
 import { useRef, useEffect, useState } from 'react'
-import { Tenor_Sans } from 'next/font/google'
 import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import FAQItem from '@/components/FAQItem'
 import { useLoading } from '@/lib/loading-context'
-
-const tenorSans = Tenor_Sans({ subsets: ['latin'], weight: ['400'] })
 
 const FAQ_ITEMS = [
   { 
@@ -64,21 +60,21 @@ export default function FAQSection() {
       tl.to('.faq-subtitle', {
         y: 0,
         opacity: 1,
-        duration: 0.8,
+        duration: 0.4,
         ease: 'power3.out'
       })
       .to('.faq-title', {
         y: 0,
         opacity: 1,
-        duration: 1,
+        duration: 0.4,
         ease: 'power3.out'
-      }, '-=0.4') // Slight overlap for smoother flow
+      }, '-=0.1') // Slight overlap for smoother flow
       
       // FAQ items appear after header
       tl.to('.faq-item-container', {
         y: 0,
         opacity: 1,
-        duration: 0.6,
+        duration: 0.4,
         stagger: 0.1,
         ease: 'power3.out'
       }, '+=0.2') // Small delay after header
@@ -92,7 +88,7 @@ export default function FAQSection() {
         <div className="max-w-[800px] mx-auto px-6 lg:px-[60px]">
           <div className="mb-12 md:mb-20 text-center">
             <span className="faq-subtitle block mb-4 text-[#6B6560] text-sm uppercase tracking-widest font-medium">Common Questions</span>
-            <h2 className={`faq-title text-4xl md:text-6xl leading-tight text-[#30373C] ${tenorSans.className}`}>
+            <h2 className="faq-title text-4xl md:text-6xl leading-tight text-[#30373C] font-tenor-sans">
               Frequently Asked Questions
             </h2>
           </div>

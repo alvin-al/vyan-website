@@ -9,6 +9,11 @@ export default {
   ],
   theme: {
   	extend: {
+  		fontFamily: {
+  			montserrat: ['var(--font-montserrat)', 'sans-serif'],
+  			'tenor-sans': ['var(--font-tenor-sans)', 'serif'],
+  			quicksand: ['var(--font-quicksand)', 'sans-serif'],
+  		},
   		colors: {
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',

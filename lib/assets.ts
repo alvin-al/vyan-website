@@ -1,13 +1,12 @@
 // Asset Manifest - Organized by priority for optimal loading
 
 // CRITICAL ASSETS - Only homepage hero/above-the-fold content
-// These are preloaded to ensure fast initial render
+// Videos are lazy-loaded separately via IntersectionObserver
 export const CRITICAL_ASSETS = {
-  videos: [
-    '/assets/nusa.webm', // Hero video - CRITICAL
-  ],
+  videos: [] as string[], // Videos lazy-loaded for performance
   images: [
     '/vyan.webp', // Guide section - above fold
+    '/nusa-penida.webp', // Hero poster image
   ],
   externalImages: [] as string[], // No external images in critical path
 }

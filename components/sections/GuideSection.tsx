@@ -1,12 +1,9 @@
 'use client'
 import { useRef, useEffect, useState } from 'react'
-import { Tenor_Sans } from 'next/font/google'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Image from 'next/image'
 import { useLoading } from '@/lib/loading-context'
-
-const tenorSans = Tenor_Sans({ subsets: ['latin'], weight: ['400'] })
 
 const GUIDE_STEPS = [
   { id: 0, image: '', location: '', description: '' },
@@ -246,7 +243,7 @@ export default function GuideSection() {
               <div className="mb-12 flex flex-col md:flex-row md:items-start md:justify-between gap-4 md:gap-0">
                 <div>
                   <span className="guide-subtitle block mb-4 text-[#6B6560] text-left opacity-0">Meet Your Guide</span>
-                  <h2 className={`text-4xl md:text-[64px] leading-tight text-left text-[#30373C] ${tenorSans.className} md:w-[600px]`}>
+                  <h2 className="text-4xl md:text-[64px] leading-tight text-left text-[#30373C] font-tenor-sans md:w-[600px]">
                     <span className="guide-title-line-1 block opacity-0">A Local Journey</span>
                     <span className="guide-title-line-2 block opacity-0">With Me</span>
                   </h2>
@@ -263,7 +260,7 @@ export default function GuideSection() {
               <div className="relative h-[120px] max-w-[320px] md:max-w-none">
                 {GUIDE_STEPS.map((step) => (
                   <div key={step.id} className="guide-text absolute top-0 left-0 opacity-0 translate-y-4">
-                    {step.location && <div className={`text-lg md:text-xl mb-2 text-[#30373C] ${tenorSans.className}`}>{step.location}</div>}
+                    {step.location && <div className="text-lg md:text-xl mb-2 text-[#30373C] font-tenor-sans">{step.location}</div>}
                     {step.description && <p className="text-[#6B6560] leading-relaxed text-sm md:text-base md:w-[340px]">{step.description}</p>}
                   </div>
                 ))}
@@ -286,6 +283,7 @@ export default function GuideSection() {
                       width={440}
                       height={550}
                       sizes="(max-width: 768px) 100vw, 440px"
+                      quality={80}
                       className="w-full h-full object-cover"
                     />
                     <div className="absolute inset-0 bg-black/10 transition-opacity"></div>
@@ -301,7 +299,7 @@ export default function GuideSection() {
           <div className="relative z-20 w-full">
             <div className="px-6 mb-4">
               <span className="guide-subtitle block mb-4 text-[#6B6560] text-sm uppercase tracking-widest font-medium">Meet Your Guide</span>
-              <h2 className={`text-4xl leading-tight text-[#30373C] ${tenorSans.className}`}>
+              <h2 className="text-4xl leading-tight text-[#30373C] font-tenor-sans">
                 A Local Journey
                 <br />
                 With Me
@@ -326,6 +324,7 @@ export default function GuideSection() {
                             fill
                             className="object-cover"
                             sizes="(max-width: 768px) 85vw"
+                            quality={80}
                           />
                           <div className="absolute inset-0 bg-black/10"></div>
                         </div>
@@ -334,7 +333,7 @@ export default function GuideSection() {
                       {/* Mobile Text */}
                       <div className="pr-4">
                         {step.location && (
-                          <div className={`text-xl mb-2 text-[#30373C] ${tenorSans.className}`}>
+                          <div className="text-xl mb-2 text-[#30373C] font-tenor-sans">
                             {step.location}
                           </div>
                         )}

@@ -1,7 +1,6 @@
 'use client'
 
 import { useState, ChangeEvent, FormEvent, useEffect } from 'react'
-import { Tenor_Sans, Montserrat } from 'next/font/google'
 import Link from 'next/link'
 import Header from '@/components/sections/Header'
 import Lenis from 'lenis'
@@ -9,9 +8,6 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Instagram, Phone, Mail, Loader2, Calendar, Facebook, Twitter } from 'lucide-react'
 import Footer from '@/components/sections/Footer'
 import { preloadAssets, INQUIRY_ASSETS } from '@/lib/assets'
-
-const tenorSans = Tenor_Sans({ subsets: ['latin'], weight: ['400'] })
-const montserrat = Montserrat({ subsets: ['latin'], weight: ['300', '400', '500', '600'] })
 
 // TypeScript interfaces
 interface FormData {
@@ -40,8 +36,8 @@ const Toast = ({ message, isVisible, onClose, type = 'success' }: { message: str
             className={`fixed top-5 z-50 ${type === 'error' ? 'bg-red-600' : 'bg-[#2D2623]'} text-white px-6 py-4 rounded-lg shadow-xl flex items-center gap-3`}
         >
           <div className="flex flex-col">
-            <h4 className={`font-medium text-sm ${tenorSans.className}`}>{type === 'error' ? 'Error' : 'Success'}</h4>
-            <p className={`text-xs text-gray-300 ${montserrat.className}`}>{message}</p>
+            <h4 className="font-medium text-sm font-tenor-sans">{type === 'error' ? 'Error' : 'Success'}</h4>
+            <p className="text-xs text-gray-300 font-montserrat">{message}</p>
           </div>
           <button onClick={onClose} className="ml-2 text-gray-400 hover:text-white transition-colors">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
@@ -69,7 +65,7 @@ const RadioOption = ({
   onChange: (e: ChangeEvent<HTMLInputElement>) => void;
   name?: string;
 }) => (
-  <label className={`flex items-center gap-3 text-sm text-[#6B6560] cursor-pointer group ${montserrat.className}`}>
+  <label className="flex items-center gap-3 text-sm text-[#6B6560] cursor-pointer group font-montserrat">
     <div className="relative flex items-center justify-center w-5 h-5">
       <input
         type="radio"
@@ -166,7 +162,7 @@ const ContactForm = ({ onSubmit }: { onSubmit: (data: FormData) => Promise<void>
               { id: 'date', label: 'Expected Date', type: 'date', placeholder: '', hasIcon: true },
             ].map((field) => (
               <motion.div key={field.id} className="relative group" variants={itemVariants}>
-                <label className={`block text-xs font-semibold text-[#2D2623] mb-2 uppercase tracking-widest opacity-60 ${montserrat.className}`}>
+                <label className="block text-xs font-semibold text-[#2D2623] mb-2 uppercase tracking-widest opacity-60 font-montserrat">
                     {field.label}
                 </label>
                 <div className="relative">
@@ -178,7 +174,7 @@ const ContactForm = ({ onSubmit }: { onSubmit: (data: FormData) => Promise<void>
                         placeholder={field.placeholder}
                         required
                         min={field.type === 'date' ? new Date().toISOString().split('T')[0] : undefined}
-                        className={`w-full bg-transparent border-b py-3 text-base text-[#2D2623] placeholder-[#2D2623]/30 focus:outline-none transition-colors duration-300 ${montserrat.className} ${field.type === 'date' ? 'cursor-pointer' : ''} ${
+                        className={`w-full bg-transparent border-b py-3 text-base text-[#2D2623] placeholder-[#2D2623]/30 focus:outline-none transition-colors duration-300 font-montserrat ${field.type === 'date' ? 'cursor-pointer' : ''} ${
                           errors[field.id as keyof FormData] 
                             ? 'border-red-500 focus:border-red-600' 
                             : 'border-[#2D2623]/20 focus:border-[#2D2623]'
@@ -192,7 +188,7 @@ const ContactForm = ({ onSubmit }: { onSubmit: (data: FormData) => Promise<void>
                   <motion.p 
                     initial={{ opacity: 0, y: -5 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className={`text-xs text-red-600 mt-1 ${montserrat.className}`}
+                    className="text-xs text-red-600 mt-1 font-montserrat"
                   >
                     {errors[field.id as keyof FormData]}
                   </motion.p>
@@ -203,7 +199,7 @@ const ContactForm = ({ onSubmit }: { onSubmit: (data: FormData) => Promise<void>
       </div>
 
       <motion.div className="mt-12" variants={itemVariants}>
-        <p className={`text-sm font-semibold mb-6 text-[#2D2623] uppercase tracking-wide opacity-80 ${montserrat.className}`}>Group Size</p>
+        <p className="text-sm font-semibold mb-6 text-[#2D2623] uppercase tracking-wide opacity-80 font-montserrat">Group Size</p>
         <div className="flex flex-wrap gap-8 mb-12">
           {[{l:'Solo', v:'solo'}, {l:'Duo', v:'duo'}, {l:'Small Circle (3-5)', v:'small'}, {l:'Large Group (>5)', v:'large'}].map((opt) => (
               <RadioOption
@@ -224,25 +220,25 @@ const ContactForm = ({ onSubmit }: { onSubmit: (data: FormData) => Promise<void>
           className="group relative inline-flex items-center justify-center px-12 py-5 border border-[#2D2623] rounded-full overflow-hidden bg-transparent hover:scale-105 active:scale-95 transition-transform duration-300 disabled:opacity-70 disabled:cursor-not-allowed disabled:hover:scale-100"
         >
           {isSubmitting ? (
-              <div className={`flex items-center gap-2 relative z-10 text-lg font-medium tracking-wide ${tenorSans.className}`}>
+              <div className="flex items-center gap-2 relative z-10 text-lg font-medium tracking-wide font-tenor-sans">
                   <Loader2 className="w-5 h-5 animate-spin" />
                   <span>Sending...</span>
               </div>
           ) : (
               <>
-                <span className={`relative z-10 text-lg font-medium tracking-wide transition-colors duration-300 group-hover:text-[#F8F5F0] ${tenorSans.className}`}>
+                <span className="relative z-10 text-lg font-medium tracking-wide transition-colors duration-300 group-hover:text-[#F8F5F0] font-tenor-sans">
                   Start Your Journey
                 </span>
                 <div className="absolute inset-0 bg-[#2D2623] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </>
           )}
         </button>
-        <span className={`text-xs italic text-[#6B6560] block sm:inline opacity-80 ${montserrat.className}`}>
+        <span className="text-xs italic text-[#6B6560] block sm:inline opacity-80 font-montserrat">
           *I will personally respond within 24 hours.
         </span>
       </motion.div>
 
-      <motion.div className={`flex flex-wrap gap-x-10 gap-y-4 text-sm text-[#2D2623] ${montserrat.className}`} variants={itemVariants}>
+      <motion.div className="flex flex-wrap gap-x-10 gap-y-4 text-sm text-[#2D2623] font-montserrat" variants={itemVariants}>
         <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:opacity-70 transition-opacity">
           <Instagram className="w-5 h-5" />
           <span>@VyanAbimanyu</span>
@@ -269,7 +265,7 @@ const QuoteSection = () => (
     viewport={{ once: true }}
   >
     <motion.p
-      className={`text-2xl md:text-3xl lg:text-4xl text-[#6B6560] leading-relaxed mb-6 ${tenorSans.className}`}
+      className="text-2xl md:text-3xl lg:text-4xl text-[#6B6560] leading-relaxed mb-6 font-tenor-sans"
       initial={{ opacity: 0, y: 80, scale: 0.95 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true }}
@@ -278,7 +274,7 @@ const QuoteSection = () => (
       "Every inquiry is read with care. I personally look into to tides, weather, and hidden corners of island before responding, ensuring your vision is met with a perfect plan."
     </motion.p>
     <motion.p
-      className={`text-sm text-[#2D2623] font-medium tracking-widest uppercase opacity-80 ${montserrat.className}`}
+      className="text-sm text-[#2D2623] font-medium tracking-widest uppercase opacity-80 font-montserrat"
       initial={{ opacity: 0, y: 40, scale: 0.95 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true }}
@@ -370,10 +366,10 @@ export default function InquiryPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
             >
-              <h1 className={`text-4xl lg:text-[56px] leading-[1.1] mb-6 text-[#2D2623] ${tenorSans.className}`}>
+              <h1 className="text-4xl lg:text-[56px] leading-[1.1] mb-6 text-[#2D2623] font-tenor-sans">
                   Start a Conversation
               </h1>
-              <p className={`text-base text-[#6B6560] max-w-[480px] mb-12 leading-relaxed ${montserrat.className}`}>
+              <p className="text-base text-[#6B6560] max-w-[480px] mb-12 leading-relaxed font-montserrat">
                 Your journey doesn't begin with a booking, but with a vision. Tell me what you seek, and let's design a path together.
               </p>
             </motion.div>
